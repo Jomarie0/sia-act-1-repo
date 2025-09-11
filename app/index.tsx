@@ -127,13 +127,24 @@ export default function Index() {
           onChangeText={setSection}
         />
       </View>
-      <Text> {message} </Text>
+      <Text style={[
+          styles.message,
+          { color: message.includes("Submitted") ? "#4CAF50" : 
+                  message.includes("Error") ? "#E57373" : "#555" }
+        ]}
+      >
+        {message}
+      </Text>
 
       {/* Buttons */}
       <View style={styles.buttonGroup}>
-        <TouchableOpacity style={styles.buttonPresent} onPress={handlePresent}>Present</TouchableOpacity>
+        <TouchableOpacity style={styles.buttonPresent} onPress={handlePresent}>
+          <Text style={styles.buttonText}>Present</Text>
+        </TouchableOpacity>
 
-        <TouchableOpacity style={styles.buttonAbsent} onPress={handleAbsent}>Absent</TouchableOpacity>
+        <TouchableOpacity style={styles.buttonAbsent} onPress={handleAbsent}>
+          <Text style={styles.buttonText}>Absent</Text>
+        </TouchableOpacity>
         
       </View>
     </View>
@@ -145,57 +156,125 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     paddingHorizontal: 20,
-    backgroundColor: "#c9d1d9", 
-    // backgroundColor: "blue", 
-    fontFamily: "Arial"
-
+    backgroundColor: "#faf7f5", 
   },
   inputGroup: {
-    marginBottom: 15,
-    // backgroundColor: "red",
-    
+    marginBottom: 20,
   },
   label: {
-    marginBottom: 5,
-    fontSize: 16,
-    color: "#161b22", 
+    marginBottom: 6,
+    fontSize: 15,
+    color: "#555", 
   },
   textbox: {
     borderWidth: 1,
-    borderColor: "#30363d", 
-    backgroundColor: "#c9d1d9",
-    color: "#161b22",
-    padding: 10,
-    borderRadius: 5,
+    borderColor: "#ddd", 
+    backgroundColor: "#fff",
+    color: "#333",
+    padding: 12,
+    borderRadius: 10,
+    fontSize: 16,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    shadowOffset: { width: 0, height: 1 },
+  },
+  message: {
+    marginTop: 10,
+    fontSize: 14,
+    textAlign: "center",
+    fontStyle: "italic",
   },
   buttonGroup: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: 30,
+    justifyContent: "center",
     gap: 20,
-    textAlign: "center",
-    fontWeight: "bold",
-    color: "#c9d1d9"
+    marginTop: 30,
   },
   buttonPresent: {
-    padding: 10,
-    width: 150,
-    marginBottom: 5,
-    fontSize: 16,
-    backgroundColor: "#238636", 
-    borderRadius: 5,
-    elevation: 5,
-
+    flex: 1,
+    padding: 12,
+    backgroundColor: "#4CAF50", 
+    borderRadius: 12,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
   },
   buttonAbsent: {
-    padding: 10,
-    width: 150,
-    marginBottom: 5,
-    fontSize: 16,
-    backgroundColor: "#da3633", 
-    borderRadius: 5,
-
+    flex: 1,
+    padding: 12,
+    backgroundColor: "#E57373", 
+    borderRadius: 12,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
   },
-
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
 });
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     justifyContent: "center",
+//     paddingHorizontal: 20,
+//     backgroundColor: "#f3e5f5", 
+//   },
+//   inputGroup: {
+//     marginBottom: 20,
+//   },
+//   label: {
+//     marginBottom: 6,
+//     fontSize: 15,
+//     color: "#333", 
+//   },
+//   textbox: {
+//     borderWidth: 1,
+//     borderColor: "#ddd", 
+//     backgroundColor: "#fff",
+//     color: "#333",
+//     padding: 12,
+//     borderRadius: 8,
+//     fontSize: 16,
+//   },
+//   textboxFocused: {
+//     borderColor: "#673AB7", 
+//   },
+//   message: {
+//     marginTop: 10,
+//     fontSize: 14,
+//     textAlign: "center",
+//     fontStyle: "italic",
+//   },
+//   buttonGroup: {
+//     flexDirection: "row",
+//     justifyContent: "center",
+//     gap: 20,
+//     marginTop: 30,
+//   },
+//   buttonPresent: {
+//     flex: 1,
+//     padding: 12,
+//     backgroundColor: "#673AB7", 
+//     borderRadius: 10,
+//     alignItems: "center",
+//   },
+//   buttonAbsent: {
+//     flex: 1,
+//     padding: 12,
+//     backgroundColor: "#E53935", 
+//     borderRadius: 10,
+//     alignItems: "center",
+//   },
+//   buttonText: {
+//     color: "#fff",
+//     fontSize: 16,
+//     fontWeight: "600",
+//   },
+// });
